@@ -1,0 +1,6 @@
+target/
+*.log
+build-*.txt
+fix_decompile.py
+original-pom.xml
+.DS_Store

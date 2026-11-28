@@ -1,0 +1,190 @@
+name: NewEconomy
+version: '${project.version}'
+main: com.neweconomy.plugin.NewEconomyPlugin
+api-version: '26.3'
+author: Manus AI
+description: Advanced economy system with transaction history, Vault compatibility, and Discord integration
+website: https://github.com/manus-ai/new-economy
+
+# English command names are the defaults. Portuguese names remain as legacy aliases.
+softdepend: [Vault, DiscordSRV]
+
+commands:
+  economy:
+    description: Main economy command
+    usage: /economy [help|info|top|stats]
+    aliases: [economia, eco]
+    permission: neweconomy.use
+    permission-message: "§c§l[!] §cYou do not have permission to use this command!"
+
+  balance:
+    description: View your balance or another player's balance
+    usage: /balance [player]
+    aliases: [saldo, bal, money]
+    permission: neweconomy.balance
+    permission-message: "§c§l[!] §cYou do not have permission to use this command!"
+
+  pay:
+    description: Send money to another player
+    usage: /pay <player> <amount>
+    aliases: [pagar, enviar]
+    permission: neweconomy.pay
+    permission-message: "§c§l[!] §cYou do not have permission to use this command!"
+
+  history:
+    description: View transaction history
+    usage: /history
+    aliases: [historico, transacoes, transactions]
+    permission: neweconomy.history
+    permission-message: "§c§l[!] §cYou do not have permission to use this command!"
+
+  economyadmin:
+    description: Economy administration commands
+    usage: /economyadmin <give|remove|set|reset|reload> [arguments]
+    aliases: [ecoadmin, ecoAdmin]
+    permission: neweconomy.admin
+    permission-message: "§c§l[!] §cYou do not have permission to use this command!"
+
+  bank:
+    description: Banking system with interest
+    usage: /bank [deposit|withdraw|info] [amount]
+    aliases: [banco, banc]
+    permission: neweconomy.bank
+    permission-message: "§c§l[!] §cYou do not have permission to use this command!"
+
+  loan:
+    description: Loan system
+    usage: /loan [take|pay|info] [amount]
+    aliases: [emprestimo, emprestimos]
+    permission: neweconomy.loan
+    permission-message: "§c§l[!] §cYou do not have permission to use this command!"
+
+  daily:
+    description: Claim your daily reward
+    usage: /daily
+    aliases: [diario, dailyreward, recompensa]
+    permission: neweconomy.daily
+    permission-message: "§c§l[!] §cYou do not have permission to use this command!"
+
+  request:
+    description: Request a payment from another player
+    usage: /request [create|accept|deny|list] [arguments]
+    aliases: [solicitar, requestpay, solicitarpagamento]
+    permission: neweconomy.request
+    permission-message: "§c§l[!] §cYou do not have permission to use this command!"
+
+  linkdiscord:
+    description: Generate a code to link your Discord and Minecraft accounts
+    usage: /linkdiscord
+    aliases: [vincularminecraft, linkmc, vinculardiscord]
+    permission: neweconomy.link-discord
+    permission-message: "§c§l[!] §cYou do not have permission to use this command!"
+
+  lottery:
+    description: Server lottery system
+    usage: /lottery [buy|tickets|info|history|rules]
+    aliases: [loteria, loto, sorteio]
+    permission: neweconomy.lottery
+    permission-message: "§c§l[!] §cYou do not have permission to use this command!"
+
+  bounty:
+    description: Player bounty system
+    usage: /bounty [place|increase|view|list|top|mine|history]
+    aliases: [recompensa, wanted, procurado]
+    permission: neweconomy.bounty
+    permission-message: "§c§l[!] §cYou do not have permission to use this command!"
+
+  check:
+    description: Check system for transfers
+    usage: /check [create|cash|cancel|view|list]
+    aliases: [cheque, checks, cheques]
+    permission: neweconomy.check
+    permission-message: "§c§l[!] §cYou do not have permission to use this command!"
+
+  coinflip:
+    description: Heads-or-tails betting system
+    usage: /coinflip [create|join|cancel|list|stats|history]
+    aliases: [cf, flip, aposta, apostar]
+    permission: neweconomy.coinflip
+    permission-message: "§c§l[!] §cYou do not have permission to use this command!"
+
+  fine:
+    description: Fine system
+    usage: /fine [pay|list|view|apply] [arguments]
+    aliases: [multa, fines, multas]
+    permission: neweconomy.fine
+    permission-message: "§c§l[!] §cYou do not have permission to use this command!"
+
+permissions:
+  neweconomy.*:
+    description: Full access to NewEconomy
+    children:
+      neweconomy.use: true
+      neweconomy.balance: true
+      neweconomy.balance.others: true
+      neweconomy.pay: true
+      neweconomy.history: true
+      neweconomy.bank: true
+      neweconomy.loan: true
+      neweconomy.daily: true
+      neweconomy.request: true
+      neweconomy.link-discord: true
+      neweconomy.lottery: true
+      neweconomy.bounty: true
+      neweconomy.check: true
+      neweconomy.coinflip: true
+      neweconomy.fine: true
+      neweconomy.admin: true
+    default: op
+
+  neweconomy.use:
+    description: Use basic economy commands
+    default: true
+  neweconomy.balance:
+    description: View your own balance
+    default: true
+  neweconomy.balance.others:
+    description: View other players' balances
+    default: op
+  neweconomy.pay:
+    description: Send money to other players
+    default: true
+  neweconomy.history:
+    description: View transaction history
+    default: true
+  neweconomy.bank:
+    description: Use the banking system
+    default: true
+  neweconomy.loan:
+    description: Use the loan system
+    default: true
+  neweconomy.daily:
+    description: Claim daily rewards
+    default: true
+  neweconomy.request:
+    description: Request payments
+    default: true
+  neweconomy.link-discord:
+    description: Link a Discord account to Minecraft
+    default: true
+  neweconomy.lottery:
+    description: Participate in the lottery
+    default: true
+  neweconomy.bounty:
+    description: Use the bounty system
+    default: true
+  neweconomy.check:
+    description: Use the check system
+    default: true
+  neweconomy.coinflip:
+    description: Use the coinflip system
+    default: true
+  neweconomy.fine:
+    description: View and pay fines
+    default: true
+  neweconomy.fine.issue:
+    description: Issue fines to players
+    default: op
+  neweconomy.admin:
+    description: Use economy administration commands
+    default: op

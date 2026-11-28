@@ -1,0 +1,209 @@
+# Currency settings
+currency:
+  name: "Coins" # Currency name
+  symbol: "$" # Currency symbol
+
+# Economy settings
+economy:
+  starting-balance: 100.0 # Starting balance for new players
+  min-transfer: 1.0 # Minimum transfer amount
+  max-transfer: 10000.0 # Maximum transfer amount
+
+  transaction-fees:
+    enabled: false # Enable transaction fees
+    percent: 1.0 # Fee percentage (1.0 = 1%)
+
+# Features, enable or disable plugin systems
+features:
+  transaction-history: true # Enable transaction history (/history)
+  bank-system: true # Enable the banking system (/bank)
+  loan-system: true # Enable the loan system (/loan)
+  daily-rewards: true # Enable daily rewards (/daily)
+  achievements: true # Enable the achievement system
+  payment-requests: true # Enable payment requests (/request)
+  lottery-system: true # Enable the lottery system (/lottery)
+  bounty-system: true # Enable the bounty system (/bounty)
+  check-system: true # Enable the check system (/check)
+  coinflip-system: true # Enable coinflip betting (/coinflip)
+  fine-system: true # Enable the fine system (/fine)
+
+# Bank settings
+bank:
+  interest-rate: 0.5 # Daily interest rate (0.5 = 0.5%)
+  interest-interval-hours: 24 # Interest interval in hours
+
+# Loan settings
+loans:
+  max-amount: 5000.0 # Maximum loan amount
+  interest-rate: 10.0 # Loan interest rate (10.0 = 10%)
+  min-credit-score: 0 # Minimum credit score (reserved for future use)
+
+# Daily reward settings
+daily-rewards:
+  base-amount: 100.0 # Base reward amount
+  streak-bonus: 10.0 # Bonus per streak day
+  max-streak-bonus: 500.0 # Maximum streak bonus
+
+# Achievement settings
+achievements:
+  announce-unlocks: true # Announce unlocked achievements
+
+# Payment request settings
+payment-requests:
+  expiration-minutes: 5 # Expiration time in minutes
+  max-pending: 10 # Maximum pending requests per player
+
+# ============================================
+# ADDITIONAL FEATURES
+# ============================================
+
+# Lottery settings
+lottery:
+  enabled: true # Enable the lottery
+  ticket-price: 50.0 # Price of each ticket
+  numbers-per-ticket: 5 # Number of numbers per ticket
+  max-number: 30 # Highest selectable number (1 through this value)
+  max-tickets-per-player: 10 # Maximum tickets per player per round
+  draw-interval-hours: 24 # Time between draws in hours
+  jackpot-start: 1000.0 # Starting jackpot
+  jackpot-percentage: 70.0 # Percentage of ticket sales added to the jackpot
+  announce-winners: true # Announce winners in chat
+
+# Bounty settings
+bounty:
+  enabled: true # Enable bounties
+  min-amount: 100.0 # Minimum bounty amount
+  max-amount: 100000.0 # Maximum bounty amount
+  tax-percent: 5.0 # Tax charged when placing or claiming a bounty (5%)
+  expiration-days: 7 # Days until a bounty expires (0 = never)
+  allow-self-bounty: false # Allow players to place a bounty on themselves
+  announce-new: true # Announce new bounties
+  announce-claimed: true # Announce claimed bounties
+
+# Check settings
+checks:
+  enabled: true # Enable checks
+  min-amount: 10.0 # Minimum check amount
+  max-amount: 100000.0 # Maximum check amount
+  fee-percent: 1.0 # Issuance fee (1%)
+  expiration-days: 30 # Days until a check expires (0 = never)
+  material: "PAPER" # Check item material
+
+# Coinflip settings
+coinflip:
+  enabled: true # Enable coinflip
+  min-bet: 10.0 # Minimum bet
+  max-bet: 50000.0 # Maximum bet
+  house-fee-percent: 5.0 # House fee (5%)
+  expiration-minutes: 30 # Minutes until a game expires if no one joins
+  announce-new-games: true # Announce newly created games
+  announce-wins: true # Announce wins in chat
+
+# Fine settings
+fines:
+  enabled: true # Enable fines
+  min-amount: 1.0 # Minimum fine amount
+  max-amount: 100000.0 # Maximum fine amount
+  block-actions-on-unpaid: false # Block actions while unpaid fines exist
+  announce-fines: true # Announce fines
+  auto-pay-on-join: false # Automatically pay fines on join if the player has enough balance
+  late-fee-percent: 0.0 # Daily late fee (0 = disabled)
+  late-fee-after-hours: 48 # Hours after issuance before late fees begin
+
+# ============================================
+# MESSAGE SETTINGS
+# ============================================
+
+messages:
+  prefix: "&8[&aNew Economy&8] "
+  no-permission: "&cYou do not have permission to do that!"
+  player-not-found: "&cPlayer not found!"
+  invalid-amount: "&cInvalid amount! Use numbers only."
+  self-pay-error: "&cYou cannot pay yourself!"
+  insufficient-funds: "&cYou do not have enough balance!"
+  pay-success-sender: "&aYou paid &e%amount% &ato &e%player%!"
+  pay-success-receiver: "&aYou received &e%amount% &afrom &e%player%!"
+  balance-display: "&aYour balance: &e%balance%"
+  admin-give-success: "&aAdded &e%amount% &ato &e%player%'s account!"
+  admin-take-success: "&aRemoved &e%amount% &afrom &e%player%'s account!"
+  admin-set-success: "&aSet &e%player%&a's balance to &e%amount%!"
+  admin-reload-success: "&aConfiguration reloaded successfully!"
+  feature-disabled: "&cThis feature is disabled on the server!"
+
+# ============================================
+# STORAGE SETTINGS
+# ============================================
+
+storage:
+  type: "json" # json, mysql (reserved for future use)
+  save-interval-minutes: 5 # Auto-save interval in minutes
+  backup-enabled: true # Create automatic backups
+  backup-interval-hours: 24 # Backup interval in hours
+
+# Debug settings
+debug: false
+
+# ============================================
+# DISCORD INTEGRATION
+# ============================================
+
+discord:
+  enabled: false # Enable Discord integration
+  bot-token: "YOUR_DISCORD_BOT_TOKEN_HERE" # Bot token from the Discord Developer Portal
+  guild-id: 0 # Discord server ID
+
+  # Discord channels
+  channels:
+    logs: 0 # Transaction log channel (optional)
+    announcements: 0 # Public announcement channel (optional)
+
+  # Discord transaction settings
+  transactions:
+    enabled: true # Allow Discord transactions
+    require-link: true # Require linked accounts
+    notify-ingame: true # Notify players in game about Discord transactions
+    notify-discord: true # Notify Discord about in-game transactions
+
+  # Notification settings
+  notifications:
+    dm-on-receive: true # Send a DM when a payment is received
+    dm-on-request: true # Send a DM when a request is received
+    dm-on-achievement: true # Send a DM when an achievement is unlocked
+    dm-on-daily-ready: false # Send a DM when the daily reward is ready
+    channel-log-transactions: true # Log transactions in the channel
+    channel-announce-achievements: false # Announce achievements in the channel
+
+  # Limits
+  limits:
+    max-transfer: 5000.0 # Maximum Discord transfer
+    min-transfer: 1.0 # Minimum Discord transfer
+    max-loan: 3000.0 # Maximum Discord loan
+    cooldown-seconds: 5 # Cooldown between commands (anti-spam)
+
+  # Discord permissions
+  permissions:
+    admin-role-id: 0 # Discord admin role ID
+    moderator-role-id: 0 # Discord moderator role ID (reserved for future use)
+
+  # Automatic linking
+  auto-link:
+    enabled: true # Enable automatic linking
+    require-confirmation: false # Require player confirmation (reserved for future use)
+    match-by-username: true # Match similar usernames
+    notify-player: true # Notify the player when linked automatically
+
+  # Discord features
+  features:
+    economy-commands: true # Basic economy commands (/balance, /pay, etc.)
+    bank-commands: true # Banking commands (/bank)
+    loan-commands: true # Loan commands (/loan)
+    daily-rewards: true # Daily rewards (/daily)
+    achievements: true # View achievements
+    payment-requests: true # Payment requests (/request)
+    admin-commands: true # Administrative commands (/economyadmin)
+    mention-payments: true # Allow payments using @mentions
+
+  # Logging settings
+  logs:
+    log-all-transactions: true # Log all Discord transactions
+    log-admin-actions: true # Log Discord administrative actions
