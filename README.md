@@ -1,6 +1,6 @@
 # **NewEconomy**
 
-A **complete, modern, and highly configurable economy plugin** for Minecraft **Paper 1.21+** servers, built with performance, scalability, and integration in mind.
+A **complete, modern, and highly configurable economy plugin** for Minecraft **Paper 26.3+** servers, built with performance, scalability, and integration in mind.
 Fully compatible with the **Vault API** and featuring **native Discord integration** for cross-platform economy management.
 
 ---
